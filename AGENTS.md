@@ -16,3 +16,12 @@
   or materially renaming a template.** Verify every index link resolves.
 - Keep examples runnable after placeholders are supplied, validate scripts and
   configuration, and summarize exact verification performed.
+
+## Project documentation
+
+- Start with [docs/README.md](docs/README.md) for the repository documentation
+  and template catalog.
+- Treat the soft-SDD template as the canonical reusable pattern for requiring
+  agents to check documentation impact and update affected docs in the same
+  change. See [templates/soft-sdd/README.md](templates/soft-sdd/README.md).
+- When changing a template, update its guide and any affected links or examples.
