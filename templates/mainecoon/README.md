@@ -1,14 +1,14 @@
-# Maincoon — Personal AI Operating System
+# Mainecoon — Personal AI Operating System
 
 > A calm, capable second brain that watches the work, remembers the context, delegates execution, and brings decisions back to the human.
 
 ~~~text
  /\_/\\
-( o.o )   MAINCOON
+( o.o )   MAINECOON
  > ^ <    your personal AI operating system
 ~~~
 
-Maincoon is a set of operating rules, shared instructions, reusable templates, and an installer/validator for an existing local-first AI workspace. Maincoon is not an agent, daemon, runtime, task manager, or service orchestrator. It does not replace or take over Sphinx, Manul, Todo, or OpenCode. Its installer ensures that Maincoon-owned instructions and templates are present, checks required tools, and configures the integrations that belong in OpenCode.
+Mainecoon is a set of operating rules, shared instructions, reusable templates, and an installer/validator for an existing local-first AI workspace. Mainecoon is not an agent, daemon, runtime, task manager, or service orchestrator. It does not replace or take over Sphinx, Manul, Todo, or OpenCode. Its installer ensures that Mainecoon-owned instructions and templates are present, checks required tools, and configures the integrations that belong in OpenCode.
 
 ## Goals
 
@@ -22,8 +22,8 @@ Maincoon is a set of operating rules, shared instructions, reusable templates, a
 
 ~~~mermaid
 flowchart TB
-    H["Human operator"] --> I["Maincoon installer / validator"]
-    I --> R["Maincoon rules, instructions & templates"]
+    H["Human operator"] --> I["Mainecoon installer / validator"]
+    I --> R["Mainecoon rules, instructions & templates"]
     I -->|check command availability only| O["OpenCode CLI"]
     I -->|check command availability only| N["Manul CLI"]
     I -->|install / configure MCP entries in OpenCode| S["Sphinx MCP"]
@@ -40,59 +40,59 @@ flowchart TB
     N <--> S
 ~~~
 
-This is the installation and integration map plus an explicit, user-invoked startup path. Maincoon does not run as a background daemon or continuously supervise processes. `maincoon run` may start the configured Sphinx and Todo processes, select an available AI runner, and finally launch OpenCode; it reports startup failures and exits rather than taking ownership of long-term lifecycle management. OpenCode and Manul remain external CLI dependencies. Sphinx and Todo are also configured as MCP servers in OpenCode. Shared Memory, Globalskills, and selected AI Templates are installed or configured through their documented mechanisms.
+This is the installation and integration map plus an explicit, user-invoked startup path. Mainecoon does not run as a background daemon or continuously supervise processes. `mainecoon run` may start the configured Sphinx and Todo processes, select an available AI runner, and finally launch OpenCode; it reports startup failures and exits rather than taking ownership of long-term lifecycle management. OpenCode and Manul remain external CLI dependencies. Sphinx and Todo are also configured as MCP servers in OpenCode. Shared Memory, Globalskills, and selected AI Templates are installed or configured through their documented mechanisms.
 
 ## Existing components and ownership
 
-| Component | Owns | Maincoon uses it for |
+| Component | Owns | Mainecoon uses it for |
 |---|---|---|
 | [Sphinx](https://github.com/mariuszmarzec/sphinx) | Slack UI observation, Inbox, durable intake, guarded Slack actions, local MCP | Detect relevant conversations, retrieve message/thread context, prepare permitted Slack actions |
 | [Manul](https://github.com/mariuszmarzec/manul) | Durable task queue, isolated workspaces, agent runtime, monitors and schedules | Execute, delegate, retry/recover, and monitor work |
 | [Todo](https://github.com/mariuszmarzec/todo) | User-facing task state, delegation UI, local MCP | Show work, accept user tasks, expose status and assignments |
 | [OpenCode Shared Memory](https://github.com/mariuszmarzec/opencode-shared-memory) | Curated Markdown knowledge across OpenCode sessions | Retrieve and publish durable decisions, constraints, discoveries and summaries |
 | [Globalskills](https://github.com/mariuszmarzec/globalskills) | Canonical skills and agent definitions plus runtime-specific generation | Supply specialist roles and repeatable operating procedures |
-| [AI Templates](https://github.com/mariuszmarzec/ai-templates) | Portable workflow definitions and setup guidance | Supply Maincoon and specialist workflow templates |
+| [AI Templates](https://github.com/mariuszmarzec/ai-templates) | Portable workflow definitions and setup guidance | Supply Mainecoon and specialist workflow templates |
 
 ### Installer contract
 
-Maincoon installation and updates are deliberately conservative and idempotent. They must inspect first, show a plan, preserve user configuration, and only then apply changes owned by Maincoon. A missing Todo installation is the one interactive setup case: ask the operator for the local Todo repository/installation path, persist the chosen path in Maincoon's own config, then validate the expected executable/service and MCP endpoint. Never guess a path or treat a directory's existence as proof of health.
+Mainecoon installation and updates are deliberately conservative and idempotent. They must inspect first, show a plan, preserve user configuration, and only then apply changes owned by Mainecoon. A missing Todo installation is the one interactive setup case: ask the operator for the local Todo repository/installation path, persist the chosen path in Mainecoon's own config, then validate the expected executable/service and MCP endpoint. Never guess a path or treat a directory's existence as proof of health.
 
 | Dependency / asset | Required installer behavior | Must not do |
 |---|---|---|
 | OpenCode | Verify the `opencode` command exists and is runnable; inspect the supported config location/schema. | Install, upgrade, launch, or supervise OpenCode. |
 | Manul | Verify the `manul` command exists and is runnable. | Install, upgrade, launch, or supervise Manul. |
-| Sphinx | Verify its installation/endpoint, update it through `maincoon tools update`, and add or validate its MCP server entry in OpenCode configuration. `maincoon run` may start its configured local process. | Manage its Slack browser, workspace, or database; supervise it after `maincoon run` exits. |
-| Todo | Resolve its path from Maincoon config (ask during installation if missing), verify its endpoint, and add or validate its MCP server entry in OpenCode configuration. `maincoon run` may start its configured local process. | Guess its location, manage its database, or supervise it after `maincoon run` exits. |
-| OpenCode Shared Memory | Install/configure its documented OpenCode plugin/integration, validate connectivity, and update that integration through its supported mechanism via `maincoon tools update`. | Replace its knowledge store or write secrets/raw event dumps. |
-| Globalskills | Install/update the selected canonical skills and agent definitions using its supported mechanism; include it in `maincoon tools update`. | Fork canonical skills into Maincoon or overwrite unrelated user customizations. |
-| AI Templates | Install/update selected templates, including Maincoon and the chosen specialist workflows. | Activate monitors or workflows as an implicit side effect of installation or tools update. |
-| Maincoon rules | Install/update Maincoon-owned instructions, policy files, and references from the template. | Overwrite user-owned instructions without a diff and explicit policy. |
+| Sphinx | Verify its installation/endpoint, update it through `mainecoon tools update`, and add or validate its MCP server entry in OpenCode configuration. `mainecoon run` may start its configured local process. | Manage its Slack browser, workspace, or database; supervise it after `mainecoon run` exits. |
+| Todo | Resolve its path from Mainecoon config (ask during installation if missing), verify its endpoint, and add or validate its MCP server entry in OpenCode configuration. `mainecoon run` may start its configured local process. | Guess its location, manage its database, or supervise it after `mainecoon run` exits. |
+| OpenCode Shared Memory | Install/configure its documented OpenCode plugin/integration, validate connectivity, and update that integration through its supported mechanism via `mainecoon tools update`. | Replace its knowledge store or write secrets/raw event dumps. |
+| Globalskills | Install/update the selected canonical skills and agent definitions using its supported mechanism; include it in `mainecoon tools update`. | Fork canonical skills into Mainecoon or overwrite unrelated user customizations. |
+| AI Templates | Install/update selected templates, including Mainecoon and the chosen specialist workflows. | Activate monitors or workflows as an implicit side effect of installation or tools update. |
+| Mainecoon rules | Install/update Mainecoon-owned instructions, policy files, and references from the template. | Overwrite user-owned instructions without a diff and explicit policy. |
 
 #### Managed component updates
 
-`maincoon tools update` is the explicit update entry point for Maincoon-managed tools/integrations:
+`mainecoon tools update` is the explicit update entry point for Mainecoon-managed tools/integrations:
 
 - Manul;
 - Globalskills;
 - Sphinx;
 - the OpenCode Shared Memory plugin/integration.
 
-It checks current versions and update mechanisms, presents the plan, then updates only these selected components using their documented mechanisms. It must preserve local configuration and report per-component success/failure. It does not update OpenCode, Todo, or arbitrary system packages. AI Templates/Maincoon rules are updated through the Maincoon template update path, not by guessing a package manager.
+It checks current versions and update mechanisms, presents the plan, then updates only these selected components using their documented mechanisms. It must preserve local configuration and report per-component success/failure. It does not update OpenCode, Todo, or arbitrary system packages. AI Templates/Mainecoon rules are updated through the Mainecoon template update path, not by guessing a package manager.
 
 ### Startup command
 
-`maincoon run` is an explicit foreground launcher, not a daemon or supervisor. Its startup sequence is:
+`mainecoon run` is an explicit foreground launcher, not a daemon or supervisor. Its startup sequence is:
 
 1. Start Sphinx using its configured launch method and wait for its health check.
 2. Start Todo using the configured local path/launch method and wait for its health check. If the path is missing, stop and instruct the operator to run installation/configuration; do not guess.
-3. Detect the optional `aicode` command. If available, launch `aicode` and stop the startup sequence: **aicode launches OpenCode itself**, so Maincoon must not launch OpenCode a second time.
+3. Detect the optional `aicode` command. If available, launch `aicode` and stop the startup sequence: **aicode launches OpenCode itself**, so Mainecoon must not launch OpenCode a second time.
 4. If `aicode` is unavailable, launch Manul first, then launch OpenCode as a separate final step.
 
 The exact `aicode` executable contract and Manul invocation must be detected/validated rather than assumed. If `aicode` is unavailable and Manul cannot be launched, fail with actionable diagnostics instead of silently skipping the execution layer. `run` prints the processes it started and their health state; it does not daemonize, restart, or supervise them after it exits.
 
 ## Runtime ownership rules
 
-- Maincoon owns the operating rules, installer/validator, dependency checks, integration setup instructions, and autonomy policy definitions. It is not a runtime coordinator process.
+- Mainecoon owns the operating rules, installer/validator, dependency checks, integration setup instructions, and autonomy policy definitions. It is not a runtime coordinator process.
 - OpenCode remains the agent host and CLI. Sphinx and Todo are exposed to it as MCP servers.
 - Manul remains the task execution, delegation, scheduling, retry, and monitoring system, invoked through its existing command/runtime interfaces.
 - Sphinx owns Slack browser state, Inbox persistence, provider-specific selectors, and guarded UI actions. Do not automate Slack outside its supported interface.
@@ -109,22 +109,22 @@ The first end-to-end workflow is documented separately in [Slack PR Review](../s
 At a high level:
 
 1. Sphinx observes a new Slack message and preserves its conversation and permalink context.
-2. Maincoon classifies whether the message explicitly requests a PR review and extracts the repository, PR URL, requester, and target Slack thread.
-3. Maincoon checks for duplicate or already-completed work.
+2. Mainecoon classifies whether the message explicitly requests a PR review and extracts the repository, PR URL, requester, and target Slack thread.
+3. Mainecoon checks for duplicate or already-completed work.
 4. Manul creates a traceable Todo task and /manul execution child.
 5. The review task loads the existing review policy from [Manul PR Review Monitor](../manul-pr-review-monitor/README.md) and its [review rules](../manul-pr-review-monitor/review-rules.example.md), then uses the configured review agent/skills from Globalskills.
-6. Maincoon reports the result to the original Slack conversation, subject to Sphinx's actual supported action and approval boundaries.
+6. Mainecoon reports the result to the original Slack conversation, subject to Sphinx's actual supported action and approval boundaries.
 
 ### 2. Human delegation
 
 - A request from Todo or an explicitly addressed Slack message becomes a Manul task.
-- Maincoon enriches it with relevant Shared Memory records and links to source context.
+- Mainecoon enriches it with relevant Shared Memory records and links to source context.
 - Manul owns execution and reports progress through Todo.
-- Maincoon records only durable outcomes, decisions, and reusable discoveries in Shared Memory.
+- Mainecoon records only durable outcomes, decisions, and reusable discoveries in Shared Memory.
 
 ### 3. Scheduled monitoring
 
-- Maincoon asks Manul to own recurring or conditional checks.
+- Mainecoon asks Manul to own recurring or conditional checks.
 - Every monitor has an explicit purpose, source, cadence/trigger, stop condition, output destination, and owner.
 - Monitors create actionable tasks only when their defined condition is met; they do not silently expand their scope.
 
@@ -134,21 +134,21 @@ At a high level:
 sequenceDiagram
     participant Slack
     participant Sphinx
-    participant Maincoon
+    participant Mainecoon
     participant Manul
     participant Review as Review template / agent
     participant Todo
 
     Slack->>Sphinx: New message / mention
-    Sphinx->>Maincoon: Message + conversation context
-    Maincoon->>Maincoon: Classify, validate PR URL, deduplicate
-    Maincoon->>Manul: Create review task
+    Sphinx->>Mainecoon: Message + conversation context
+    Mainecoon->>Mainecoon: Classify, validate PR URL, deduplicate
+    Mainecoon->>Manul: Create review task
     Manul->>Todo: Persist task and child
     Manul->>Review: Execute review-only workflow
     Review-->>Manul: Findings + verdict + evidence
     Manul->>Todo: Update task status
-    Manul-->>Maincoon: Verified outcome
-    Maincoon->>Sphinx: Prepare Slack result action
+    Manul-->>Mainecoon: Verified outcome
+    Mainecoon->>Sphinx: Prepare Slack result action
     Sphinx-->>Slack: Approved/supported reaction or reply
 ~~~
 
@@ -194,7 +194,7 @@ Keep transient events, raw Slack message bodies, full PR diffs, logs, monitor cu
 The installer should run in two phases:
 
 1. **Inspect / plan (default):** check commands, endpoints, MCP configuration, skill/template versions, permissions, Todo path, and drift. Print a deterministic plan without changing anything.
-2. **Apply (explicit):** install/update Maincoon-owned rules and selected assets; ask for and persist the Todo path if needed; add or reconcile Sphinx and Todo MCP entries in OpenCode using the supported OpenCode configuration mechanism; configure Shared Memory and Globalskills integrations. Preserve unrelated configuration and create a backup/diff before modifying existing files.
+2. **Apply (explicit):** install/update Mainecoon-owned rules and selected assets; ask for and persist the Todo path if needed; add or reconcile Sphinx and Todo MCP entries in OpenCode using the supported OpenCode configuration mechanism; configure Shared Memory and Globalskills integrations. Preserve unrelated configuration and create a backup/diff before modifying existing files.
 3. **Tools update (explicit):** update Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration through their supported mechanisms, with per-component preflight and result reporting.
 4. **Run (explicit):** start Sphinx and Todo, select `aicode` when available or Manul otherwise, then launch OpenCode. This is foreground startup only, not ongoing process supervision.
 
@@ -207,16 +207,16 @@ At minimum validate:
 - Shared Memory integration is installed/configured and can perform a safe health/read check;
 - Globalskills is available and selected skill/agent definitions resolve;
 - selected AI Templates exist at the expected version;
-- Maincoon instructions and policy references are installed without clobbering user-owned files.
+- Mainecoon instructions and policy references are installed without clobbering user-owned files.
 
 The installer must not install or upgrade OpenCode or Manul. Missing CLI dependencies produce clear instructions and a non-zero validation result; they are not silently installed. Sphinx and Todo are not configured as arbitrary shell commands: their integration with OpenCode is through MCP server entries. Do not commit live configuration, personal identifiers, browser profiles, database files, tokens, or monitor capability markers.
 
 ## MVP acceptance criteria
 
-- [ ] Maincoon is described as rules + installer/validator, not an agent, daemon, or runtime.
+- [ ] Mainecoon is described as rules + installer/validator, not an agent, daemon, or runtime.
 - [ ] The installer checks OpenCode and Manul CLI availability without installing OpenCode or taking over either CLI's lifecycle.
-- [ ] `maincoon tools update` updates Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration through supported mechanisms.
-- [ ] `maincoon run` starts Sphinx and Todo, selects `aicode` when available or Manul otherwise, then launches OpenCode.
+- [ ] `mainecoon tools update` updates Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration through supported mechanisms.
+- [ ] `mainecoon run` starts Sphinx and Todo; when `aicode` exists it launches `aicode` (which starts OpenCode), otherwise it starts Manul and then OpenCode.
 - [ ] If Todo is unavailable, installation asks for its local path and validates it before saving.
 - [ ] The installer validates Sphinx and Todo and configures both as OpenCode MCP servers.
 - [ ] This architecture and ownership model is discoverable from the template index.
@@ -231,14 +231,15 @@ The installer must not install or upgrade OpenCode or Manul. Missing CLI depende
 
 ## Suggested next steps after MVP
 
-1. Implement the Maincoon installer/validator with inspect-only and explicit apply modes, backups, idempotency, and drift reporting.
-2. Implement `maincoon tools update` for Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration.
-3. Implement `maincoon run` with foreground startup, health checks, optional `aicode` detection, Manul fallback, and OpenCode launch.
+1. Implement the Mainecoon installer/validator with inspect-only and explicit apply modes, backups, idempotency, and drift reporting.
+2. Implement `mainecoon tools update` for Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration.
+3. Implement `mainecoon run` with foreground startup, health checks, optional `aicode` detection, Manul fallback, and OpenCode launch.
 4. Add installation checks for `opencode` and `manul` commands, plus MCP configuration/health checks for Sphinx and Todo.
-3. Add exact-thread replies and a safe reaction capability to Sphinx, preserving prepare/confirm semantics until live validation and policy allow automation.
-4. Add a Manul event/monitor template for Slack PR-review requests with durable idempotency and recovery.
-5. Add an end-to-end synthetic test: Slack event fixture → task tree → review result fixture → outbound proposal.
-6. Expand to email/calendar, issue triage, CI failures, release monitoring, and personal research only after each source has explicit permissions, event ownership, and stop conditions.
+5. Add verified Slack thread replies and group-DM sends in Sphinx, using the common configured outbound destination policy; keep live mutation behind its acceptance gates.
+6. Complete live reaction validation and prove that reactions use the same configured destination policy as messages.
+7. Audit automatic-reply destination scope so configuration, not hard-coded conversation-type restrictions, determines eligible destinations.
+8. Add a Manul event/monitor template for Slack PR-review requests with durable idempotency and recovery.
+9. Add an end-to-end synthetic test: Slack event fixture → task tree → review result fixture → outbound proposal.
 
 ## Updating
 
