@@ -85,10 +85,10 @@ It checks current versions and update mechanisms, presents the plan, then update
 
 1. Start Sphinx using its configured launch method and wait for its health check.
 2. Start Todo using the configured local path/launch method and wait for its health check. If the path is missing, stop and instruct the operator to run installation/configuration; do not guess.
-3. Detect the optional `aicode` command. If available, select it as the AI execution backend. Otherwise, use Manul as the fallback execution backend, provided its CLI is available.
-4. Launch OpenCode last, with the selected backend and configured MCP integrations available.
+3. Detect the optional `aicode` command. If available, launch `aicode` and stop the startup sequence: **aicode launches OpenCode itself**, so Maincoon must not launch OpenCode a second time.
+4. If `aicode` is unavailable, launch Manul first, then launch OpenCode as a separate final step.
 
-The exact `aicode` executable contract and Manul invocation must be detected/validated rather than assumed. If neither runner is available, fail with actionable diagnostics instead of silently skipping the execution layer. `run` prints the processes it started and their health state; it does not daemonize, restart, or supervise them after it exits.
+The exact `aicode` executable contract and Manul invocation must be detected/validated rather than assumed. If `aicode` is unavailable and Manul cannot be launched, fail with actionable diagnostics instead of silently skipping the execution layer. `run` prints the processes it started and their health state; it does not daemonize, restart, or supervise them after it exits.
 
 ## Runtime ownership rules
 
