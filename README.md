@@ -10,6 +10,7 @@ update path.
 | Template | Purpose | Guide |
 |---|---|---|
 | Manul scheduled GitHub PR review monitor | Reproduce a two-stage monitor that polls configured repositories for eligible pull requests and creates verified follow-up review tasks. The monitor only polls and routes work; downstream tasks perform reviews. | [Template guide](templates/manul-pr-review-monitor/README.md) |
+| Soft SDD repository setup | Set up a lightweight documentation-sync contract in `AGENTS.md`, with a documentation index and optional architecture guide. | [Template guide](templates/soft-sdd/README.md) |
 
 ## Using a template
 
@@ -20,4 +21,5 @@ update path.
 3. Run the documented install or update path. Templates never silently replace
    existing managed configuration or runtime state.
 
-See [AGENTS.md](AGENTS.md) for repository contribution and safety rules.
+See [docs/README.md](docs/README.md) for the documentation index and
+[AGENTS.md](AGENTS.md) for repository contribution and safety rules.
