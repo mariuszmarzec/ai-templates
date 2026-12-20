@@ -22,7 +22,7 @@ Maincoon is the orchestration and policy layer over an existing local-first AI w
 
 ~~~mermaid
 flowchart TB
-    H["Mariusz · human authority"] --> M["Maincoon · orchestration & policy"]
+    H["Human operator · authority"] --> M["Maincoon · orchestration & policy"]
     M <--> K["OpenCode Shared Memory\ncanonical cross-session knowledge"]
     M --> T["AI Templates\nreusable workflows"]
     M --> G["Globalskills\ncanonical agents & skills"]
