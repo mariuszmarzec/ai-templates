@@ -177,7 +177,7 @@ The current Sphinx implementation has a durable Slack Inbox and local MCP, but c
 - Automatic replies, proactive messages and manual sends remain separate guarded capabilities and default off in the checked-in example configuration.
 - Live Slack mutations must not be described as verified based on offline tests.
 
-Therefore Maincoon/Mainecoon workflows must preserve pending outbound actions when the required capability or approval is unavailable. Never silently substitute a channel-level message for a thread reply, or send to a different conversation.
+Therefore Mainecoon workflows must preserve pending outbound actions when the required capability or approval is unavailable. Never silently substitute a channel-level message for a thread reply, or send to a different conversation.
 
 ## Knowledge model
 
