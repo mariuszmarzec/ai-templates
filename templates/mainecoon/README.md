@@ -168,14 +168,16 @@ Never infer approval from a Slack mention, a task description, a previous approv
 
 ### Current Sphinx boundary to respect
 
-The current Sphinx implementation has a durable Slack Inbox and local MCP, but:
+The current Sphinx implementation has a durable Slack Inbox and local MCP, but capability and live-verification boundaries remain:
 
-- Emoji reaction changes are proposal-based and require the Desktop confirmation path; they are not yet unattended actions.
-- The current Slack send path does not support replying inside a thread. Do not silently substitute a channel-level message or DM.
-- Automatic replies and proactive messages are separate guarded capabilities and are off by default in the example configuration.
+- Emoji reaction changes are proposal-based and require Desktop Inbox confirmation. [Sphinx #273](https://github.com/mariuszmarzec/sphinx/issues/273) tracks live selector/ADD/REMOVE acceptance and now explicitly requires reactions to use the same configured destination policy as messages. Code inspection confirms reaction operations already use the shared canonical-ID outbound policy, but typed `slackNameAllowlist` parity still needs implementation and tests.
+- Sending replies inside Slack threads is not yet supported; [Sphinx #293](https://github.com/mariuszmarzec/sphinx/issues/293) tracks verified exact-thread replies.
+- Sending to Slack group DMs is not yet supported; [Sphinx #307](https://github.com/mariuszmarzec/sphinx/issues/307) tracks exact group-conversation identity, composer verification and sending.
+- Automatic replies are currently narrower than the intended configuration-driven behavior. [Sphinx #308](https://github.com/mariuszmarzec/sphinx/issues/308) tracks an audit and alignment so the shared outbound configuration decides eligible destinations, subject to verified composer capabilities.
+- Automatic replies, proactive messages and manual sends remain separate guarded capabilities and default off in the checked-in example configuration.
 - Live Slack mutations must not be described as verified based on offline tests.
 
-Therefore the Slack PR Review template must report a pending outbound action when the required exact-thread/reaction capability is unavailable. The review itself can still complete and be recorded in Todo.
+Therefore Mainecoon workflows must preserve pending outbound actions when the required capability or approval is unavailable. Never silently substitute a channel-level message for a thread reply, or send to a different conversation.
 
 ## Knowledge model
 

@@ -65,16 +65,24 @@ Do not expose internal prompts, tool traces, private memory, or raw reasoning in
 
 ## Current capability gap
 
-The current Sphinx README documents proposal-based emoji reaction changes that require Desktop Inbox confirmation. It also documents that thread replies are not currently supported by the Slack send path; automatic replies are limited to specific non-thread DM scenarios, and proactive messaging has separate restrictions.
+The current Sphinx implementation has a durable Slack Inbox and local MCP, but several outbound capabilities remain limited or not live-verified:
 
-Consequently, this template defines the intended end-to-end behavior but does **not** make the reaction or thread reply autonomous today. For the current implementation:
+- **Emoji reactions:** ADD/REMOVE proposals exist and require Desktop Inbox confirmation. [Sphinx #273](https://github.com/mariuszmarzec/sphinx/issues/273) tracks live selector validation and ADD/REMOVE acceptance. It now also requires reactions to use the same configured destination policy as messages. The shared policy currently enforces canonical-ID rules for reactions; parity for typed `slackNameAllowlist` selectors still needs implementation and tests.
+- **Thread replies:** sending a reply in a thread is not yet supported. [Sphinx #293](https://github.com/mariuszmarzec/sphinx/issues/293) tracks verified exact-thread replies.
+- **Group DMs:** group-DM message sending is not yet supported. [Sphinx #307](https://github.com/mariuszmarzec/sphinx/issues/307) tracks exact conversation/member verification and a safe send path.
+- **Automatic replies:** the current implementation is narrower than the desired configuration-driven scope. [Sphinx #308](https://github.com/mariuszmarzec/sphinx/issues/308) audits the restrictions and aligns eligible destinations with the shared outbound configuration, subject to verified composer support.
+
+These are separate from the opt-in switches: automatic replies, proactive messages and manual sends remain independent guarded capabilities, default-off in the checked-in example configuration. A configured allowlist decides which destinations are authorized; it does not by itself prove a composer capability or enable automation.
+
+For the current implementation:
 
 - review intake and task execution may proceed when the required read capabilities are available;
-- an 👀 reaction is a pending proposal until the supported confirmation occurs;
+- an emoji reaction is a pending proposal until Desktop confirmation occurs;
 - final Slack thread reporting remains pending until Sphinx exposes and verifies exact-thread reply support;
+- group-DM sends remain pending until the verified group-DM send capability is available;
 - never silently downgrade to a channel message or send to a different conversation.
 
-Do not enable unattended outbound actions until exact-message and exact-thread targeting, authorization, idempotency, audit, rate limits, and live Slack behavior have been verified.
+Do not enable unattended outbound actions until exact targeting, configuration parity, authorization, idempotency, audit, rate limits, and live Slack behavior have been verified.
 
 ## Failure and recovery rules
 
