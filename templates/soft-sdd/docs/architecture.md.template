@@ -1,0 +1,32 @@
+# Architecture
+
+> Optional: keep this page only when it adds useful context beyond source code
+> and existing project documentation. Replace placeholders with verified facts.
+
+## System context
+
+[Describe the system boundary, users, external systems, and major dependencies.]
+
+## Components
+
+| Component | Responsibility | Depends on |
+|---|---|---|
+| [Component] | [Responsibility] | [Dependencies] |
+
+## Key flows
+
+[Describe important data or control flows. Link to source files where useful.]
+
+## Contracts and boundaries
+
+[Document stable interfaces, ownership boundaries, persistence contracts, and
+failure behavior that contributors need to understand.]
+
+## Design constraints
+
+[Record important constraints and trade-offs. Link to ADRs/specifications when
+they exist; do not turn this page into a second specification system.]
+
+## Change notes
+
+Update this page only when a meaningful architecture or boundary change occurs.
