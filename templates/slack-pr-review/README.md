@@ -95,7 +95,7 @@ Before activation, confirm all of the following locally:
 - [ ] Exact-message reaction capability and its current approval policy.
 - [ ] Exact-thread reply capability (currently unavailable in the documented Sphinx contract).
 - [ ] GitHub read access and repository allowlist.
-- [ ] `maincoon run` startup health checks, selected AI backend (`aicode` or Manul fallback), Todo MCP configured in OpenCode, and task read-back.
+- [ ] `maincoon run` startup health checks, `aicode` launch (which starts OpenCode itself) or the Manul-then-OpenCode fallback, Todo MCP configured in OpenCode, and task read-back.
 - [ ] Sphinx MCP configured and enabled in OpenCode.
 - [ ] Exact Globalskills review agent and required skills.
 - [ ] Shared Memory read/write policy and excluded content categories.
