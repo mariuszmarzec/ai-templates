@@ -9,7 +9,7 @@ update path.
 
 | Template | Purpose | Guide |
 |---|---|---|
-| Maincoon — Personal AI Operating System | Architecture and operating model for a personal multi-agent system composing Slack, task orchestration, shared knowledge, agent skills, and reusable workflows. | [Template guide](templates/maincoon/README.md) |
+| Maincoon — Personal AI Operating System | Operating rules and installer/launcher model for a local AI workspace, including managed component updates and an explicit startup command. | [Template guide](templates/maincoon/README.md) |
 | Slack PR Review workflow | Route explicit Slack PR-review requests through Sphinx, Maincoon, Manul, Todo, Globalskills, and the existing review policy, with guarded outbound reporting. | [Template guide](templates/slack-pr-review/README.md) |
 | Manul scheduled GitHub PR review monitor | Reproduce a two-stage monitor that polls configured repositories for eligible pull requests and creates verified follow-up review tasks. The monitor only polls and routes work; downstream tasks perform reviews. | [Template guide](templates/manul-pr-review-monitor/README.md) |
 
