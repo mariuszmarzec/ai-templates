@@ -1,0 +1,45 @@
+# Project documentation
+
+> Replace this note and all bracketed placeholders with verified repository
+> information. Keep this page as the entry point; prefer links to existing
+> canonical documents over duplicated explanations.
+
+## What this project does
+
+[Describe the problem this repository solves and its primary users in 2–5
+sentences.]
+
+## Project map
+
+| Area | Responsibility | Source / documentation |
+|---|---|---|
+| [Module or package] | [Responsibility] | [Link to source or guide] |
+
+## Architecture and important flows
+
+- [Link to the architecture guide, if one exists.]
+- [Link to important request/data flows or contracts.]
+
+## Development
+
+- Prerequisites: [verified toolchain / runtime versions]
+- Setup: [link or short command sequence]
+- Build: [verified command]
+- Tests: [verified command and test scope]
+
+## Configuration and operations
+
+- [Link to configuration reference and safe example files.]
+- [Link to deployment, operations, troubleshooting, or runbooks.]
+
+## Specifications and API references
+
+- [Link to existing SDD/specification entry point, if used.]
+- [Link to generated OpenAPI/Swagger or other canonical API reference.]
+
+## Keeping this documentation current
+
+When implementation changes affect behavior, interfaces, architecture,
+configuration, development, or operations, update the relevant page in the
+same change. For routine refactors with no documentation impact, leave the
+docs unchanged and record why in the completion summary.
