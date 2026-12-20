@@ -2,7 +2,7 @@
 
 A reusable workflow governed by Maincoon rules for handling Slack messages that ask the operator to review a GitHub pull request.
 
-Maincoon itself is not a running coordinator. The workflow instructions are loaded by the configured OpenCode agent; Manul remains the task runner/scheduler, and Sphinx and Todo are accessed through their configured OpenCode MCP servers. This template is not a new Slack collector, GitHub poller, or review engine. It composes:
+Maincoon itself is not a persistent coordinator. `maincoon run` is an explicit foreground launcher for Sphinx, Todo, the selected AI execution backend, and OpenCode; after startup, component ownership remains separate. The workflow instructions are loaded by the configured OpenCode agent; Manul remains the task runner/scheduler when selected as the fallback backend, and Sphinx and Todo are accessed through their configured OpenCode MCP servers. This template is not a new Slack collector, GitHub poller, or review engine. It composes:
 
 - [Sphinx](https://github.com/mariuszmarzec/sphinx) for Slack observation and supported UI actions.
 - [Manul](https://github.com/mariuszmarzec/manul) for durable task creation and execution.
@@ -95,7 +95,7 @@ Before activation, confirm all of the following locally:
 - [ ] Exact-message reaction capability and its current approval policy.
 - [ ] Exact-thread reply capability (currently unavailable in the documented Sphinx contract).
 - [ ] GitHub read access and repository allowlist.
-- [ ] Manul CLI/task interface, Todo MCP configured in OpenCode, and task read-back.
+- [ ] `maincoon run` startup health checks, selected AI backend (`aicode` or Manul fallback), Todo MCP configured in OpenCode, and task read-back.
 - [ ] Sphinx MCP configured and enabled in OpenCode.
 - [ ] Exact Globalskills review agent and required skills.
 - [ ] Shared Memory read/write policy and excluded content categories.
