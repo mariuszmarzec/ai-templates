@@ -31,7 +31,6 @@ flowchart TB
     N <--> D["Todo\nwork status & human handoff"]
     N --> O["OpenCode\nagent execution"]
     O <--> K
-    S -->|events / context| N
     T -->|workflow instructions| N
     G -->|agent and skill definitions| O
     D -->|priorities / assignments| M
