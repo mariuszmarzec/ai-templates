@@ -1,0 +1,41 @@
+# Agent instructions
+
+## Project documentation
+
+- Start with [the documentation index](docs/README.md) before making a change
+  that touches project behavior, architecture, configuration, or operations.
+- Treat documentation as part of the implementation, not as optional
+  post-release cleanup.
+- Keep documentation accurate, concise, and grounded in the current code.
+  Do not document behavior that has not been implemented or verified.
+
+## Soft documentation sync
+
+For every task that changes this repository:
+
+1. Identify the behavior, interface, architecture, configuration, dependency,
+   development workflow, or operational procedure affected by the change.
+2. Check the documentation linked from `docs/README.md` and update the
+   relevant page in the same change when it would otherwise become incomplete
+   or misleading.
+3. Update examples, configuration references, setup instructions, and
+   troubleshooting notes when the change affects them.
+4. Add or update an architecture decision record only for a material,
+   long-lived decision whose rationale would otherwise be lost. Do not create
+   design paperwork for routine implementation work.
+5. Check documentation links and verify documented commands when practical.
+
+A behavior-neutral refactor does not require a documentation edit when the
+existing documentation remains correct. Still perform the impact check and
+state in the completion summary: `Documentation: updated <paths>` or
+`Documentation: no update required (<reason>)`.
+
+Do not duplicate existing sources of truth. Link to generated API references,
+schemas, specifications, and established guides instead of copying them.
+Never edit generated documentation by hand when its source should be changed.
+Do not invent details to make a document look complete; call out unknowns.
+
+## Change completion
+
+Before finishing, summarize the implementation, tests/verification performed,
+and documentation paths changed (or why no documentation update was needed).
