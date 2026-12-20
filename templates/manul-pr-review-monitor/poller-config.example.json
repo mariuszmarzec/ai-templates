@@ -1,0 +1,7 @@
+{
+  "repositories": [
+    "CHANGE_ME/REPOSITORY"
+  ],
+  "operatorLogin": "CHANGE_ME",
+  "baselineTimestamp": "CHANGE_ME-UTC-ISO8601"
+}

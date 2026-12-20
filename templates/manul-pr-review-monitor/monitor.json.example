@@ -1,0 +1,10 @@
+{
+  "id": "CHANGE_ME-unique-monitor-id",
+  "name": "CHANGE_ME human-readable monitor name",
+  "enabled": false,
+  "schedule": {
+    "intervalSeconds": 1800
+  },
+  "prompt": "Inspect the persistent monitor workspace and its existing state before acting. Run the configured poller exactly once using the confirmed relative path: python3 ./poll_prs.py poll. Wait for completion and stop on any failure; never use stale candidate output or independently scan GitHub. Read the newly produced candidate file. For each candidate, re-fetch only that pull request's current open/merged state, author, head, target-branch mergeability, reviews, and any configured rereview baseline immediately before task creation. Apply the confirmed eligibility rules; if state, routing, mergeability, or baseline is unknown, defer and explain. Before any Todo task creation, run the poller's intent command for that exact candidate key. Use the individual task-create API, not a bulk/tree API: create exactly one root from the candidate root description, then exactly one /manul child from the complete candidate child description with the complete configured review rules inserted verbatim. Include the complete PR URL and explicit Repository line in both. If workspace access is needed, copy the exact monitor context marker injected in this run's execution prompt into the child only; never put it in the root, poller output, logs, or reports. On either create failure, do not use alternate APIs; if root succeeded but child failed, report the orphan root ID and stop. Read the root and child back and verify IDs, parentage, /manul prefix, PR URL, repository line, complete rules, and marker placement before running the poller's complete command with the verified IDs. On any verification failure leave the intent incomplete and report exact failed checks. This monitor only polls and routes eligible work. It must not review, read diffs, submit comments/reviews, or modify code. Never claim task creation succeeded without read-back verification. End with a concise observed/deferred/candidate summary.",
+  "timeoutSeconds": 600
+}
