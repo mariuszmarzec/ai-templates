@@ -9,13 +9,15 @@ update path.
 
 | Template | Purpose | Guide |
 |---|---|---|
+| Maincoon — Personal AI Operating System | Operating rules and installer/launcher model for a local AI workspace, including managed component updates and an explicit startup command. | [Template guide](templates/maincoon/README.md) |
+| Slack PR Review workflow | Route explicit Slack PR-review requests through Sphinx, Maincoon, Manul, Todo, Globalskills, and the existing review policy, with guarded outbound reporting. | [Template guide](templates/slack-pr-review/README.md) |
 | Manul scheduled GitHub PR review monitor | Reproduce a two-stage monitor that polls configured repositories for eligible pull requests and creates verified follow-up review tasks. The monitor only polls and routes work; downstream tasks perform reviews. | [Template guide](templates/manul-pr-review-monitor/README.md) |
 | Soft SDD repository setup | Set up a lightweight documentation-sync contract in `AGENTS.md`, with a documentation index and optional architecture guide. | [Template guide](templates/soft-sdd/README.md) |
 
 ## Using a template
 
 1. Read its prerequisites and safety notes.
-2. Copy the example configuration and replace every `CHANGE_ME` value. Do not
+2. Copy the example configuration and replace every CHANGE_ME value. Do not
    run setup until the validator passes and all environment-specific choices
    have been confirmed.
 3. Run the documented install or update path. Templates never silently replace
