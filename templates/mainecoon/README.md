@@ -25,7 +25,7 @@ flowchart TB
     H["Human operator"] --> I["Mainecoon installer / validator"]
     I --> R["Mainecoon rules, instructions & templates"]
     I -->|check command availability only| O["OpenCode CLI"]
-    I -->|check command availability only| N["Manul CLI"]
+    I -->|detect installed runtime mode| N["Manul runtime / optional CLI"]
     I -->|install / configure MCP entries in OpenCode| S["Sphinx MCP"]
     I -->|install / configure MCP entries in OpenCode| D["Todo MCP"]
     I -->|configure integration| K["OpenCode Shared Memory"]
@@ -60,13 +60,33 @@ Mainecoon installation and updates are deliberately conservative and idempotent.
 | Dependency / asset | Required installer behavior | Must not do |
 |---|---|---|
 | OpenCode | Verify the `opencode` command exists and is runnable; inspect the supported config location/schema. | Install, upgrade, launch, or supervise OpenCode. |
-| Manul | Verify the `manul` command exists and is runnable. | Install, upgrade, launch, or supervise Manul. |
+| Manul | Detect the configured Manul deployment mode. A host may provide the `manul-github-bot` skill/runtime directory and helper scripts without exposing a standalone `manul` executable on the process `PATH`. Validate each configured artifact separately; validate an external CLI only when the selected startup path needs to spawn it. | Require a global `manul` executable on every host; infer that the runtime is missing from a failed `PATH` lookup alone; install, upgrade, launch, or supervise Manul during validation. |
 | Sphinx | Verify its installation/endpoint, update it through `mainecoon tools update`, and add or validate its MCP server entry in OpenCode configuration. `mainecoon run` may start its configured local process. | Manage its Slack browser, workspace, or database; supervise it after `mainecoon run` exits. |
 | Todo | Resolve its path from Mainecoon config (ask during installation if missing), verify its endpoint, and add or validate its MCP server entry in OpenCode configuration. `mainecoon run` may start its configured local process. | Guess its location, manage its database, or supervise it after `mainecoon run` exits. |
 | OpenCode Shared Memory | Install/configure its documented OpenCode plugin/integration, validate connectivity, and update that integration through its supported mechanism via `mainecoon tools update`. | Replace its knowledge store or write secrets/raw event dumps. |
 | Globalskills | Install/update the selected canonical skills and agent definitions using its supported mechanism; include it in `mainecoon tools update`. | Fork canonical skills into Mainecoon or overwrite unrelated user customizations. |
 | AI Templates | Install/update selected templates, including Mainecoon and the chosen specialist workflows. | Activate monitors or workflows as an implicit side effect of installation or tools update. |
 | Mainecoon rules | Install/update Mainecoon-owned instructions, policy files, and references from the template. | Overwrite user-owned instructions without a diff and explicit policy. |
+
+#### Manul runtime detection and PATH semantics
+
+Manul's runtime, its helper scripts, and an optional shell launcher are separate capabilities. Do not collapse them into one `manul CLI` check:
+
+- **Runtime/skills:** for example, the configured `skills/manul-github-bot` directory. Validate the expected skill files and version/source independently.
+- **Helpers:** for example, the configured Manul PR-review helper script. Validate that the configured file exists and is executable when the workflow needs to invoke it.
+- **Launcher command:** an optional `manul` command used to start Manul automation. Validate it only when the selected startup path actually needs to spawn it.
+
+A host where the Manul skill/runtime and required helpers are installed is a valid Manul deployment even when no standalone `manul` executable is found on Mainecoon's process `PATH`. In that case, report the runtime/helper checks as `[OK]` and the optional launcher check as `[INFO]` or `[SKIP]` when it is not required by the selected mode. Never report that Manul itself is missing solely because a PATH lookup failed.
+
+Check command availability in the same execution context Mainecoon will use. A shell alias or function can make `manul` work when typed in an interactive terminal, while remaining unavailable to a non-interactive child process; an interactive shell can also have a different PATH from the validator. Do not claim that a command is globally unavailable merely from one context's lookup, and do not assume that an interactive alias/function can be spawned by Mainecoon. When the distinction matters, report it explicitly and require a real executable or configured absolute launcher path for subprocess execution.
+
+Use precise diagnostics, for example:
+
+- `[OK] manul-runtime` — configured Manul skill/runtime directory and expected files are present.
+- `[OK] manul-pr-review` — configured helper script is present and usable.
+- `[INFO] manul-path-command` — no standalone `manul` executable was found in Mainecoon's process PATH; this does not invalidate the installed skill/runtime mode when the current startup path does not need that launcher.
+
+Do not emit contradictory wording such as “Manul is not available” when its runtime and helper checks pass. The validation summary must describe the selected deployment mode and distinguish a missing optional launcher from a missing required runtime.
 
 #### Managed component updates
 
@@ -86,9 +106,9 @@ It checks current versions and update mechanisms, presents the plan, then update
 1. Start Sphinx using its configured launch method and wait for its health check.
 2. Start Todo using the configured local path/launch method and wait for its health check. If the path is missing, stop and instruct the operator to run installation/configuration; do not guess.
 3. Detect the optional `aicode` command. If available, launch `aicode` and stop the startup sequence: **aicode launches OpenCode itself**, so Mainecoon must not launch OpenCode a second time.
-4. If `aicode` is unavailable, launch Manul first, then launch OpenCode as a separate final step.
+4. If `aicode` is unavailable, launch Manul only through a verified launcher visible in Mainecoon's non-interactive process `PATH` (or an explicitly configured absolute executable path), then launch OpenCode as a separate final step. Do not try to spawn an interactive shell alias or function as though it were an executable.
 
-The exact `aicode` executable contract and Manul invocation must be detected/validated rather than assumed. If `aicode` is unavailable and Manul cannot be launched, fail with actionable diagnostics instead of silently skipping the execution layer. `run` prints the processes it started and their health state; it does not daemonize, restart, or supervise them after it exits.
+The exact `aicode` executable contract and Manul invocation must be detected/validated rather than assumed. Manul runtime/skills being present does not prove that a shell-independent launcher is available; conversely, absence from `PATH` does not mean the runtime/skills are absent. If `aicode` is unavailable and the selected startup mode requires Manul automation but no usable launcher exists in Mainecoon's execution context, fail with actionable diagnostics instead of silently skipping that required step. `run` prints the processes it started and their health state; it does not daemonize, restart, or supervise them after it exits.
 
 ## Runtime ownership rules
 
@@ -203,7 +223,7 @@ The installer should run in two phases:
 At minimum validate:
 
 - `opencode` command exists and can report its version/help;
-- `manul` command exists and can report its version/help;
+- the configured Manul runtime/skill mode is identified and its required files resolve; separately validate an external `manul` launcher only when the selected startup mode needs to spawn it, using Mainecoon's actual process environment;
 - Sphinx is installed/reachable and its OpenCode MCP entry is valid and enabled;
 - Todo is installed/reachable and its OpenCode MCP entry is valid and enabled;
 - Shared Memory integration is installed/configured and can perform a safe health/read check;
@@ -216,7 +236,7 @@ The installer must not install or upgrade OpenCode or Manul. Missing CLI depende
 ## MVP acceptance criteria
 
 - [ ] Mainecoon is described as rules + installer/validator, not an agent, daemon, or runtime.
-- [ ] The installer checks OpenCode and Manul CLI availability without installing OpenCode or taking over either CLI's lifecycle.
+- [ ] The installer validates configured Manul runtime/skill assets and required helper scripts independently from an optional external `manul` CLI; it never reports the runtime missing solely because `manul` is absent from `PATH`.
 - [ ] `mainecoon tools update` updates Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration through supported mechanisms.
 - [ ] `mainecoon run` starts Sphinx and Todo; when `aicode` exists it launches `aicode` (which starts OpenCode), otherwise it starts Manul and then OpenCode.
 - [ ] If Todo is unavailable, installation asks for its local path and validates it before saving.
@@ -236,7 +256,7 @@ The installer must not install or upgrade OpenCode or Manul. Missing CLI depende
 1. Implement the Mainecoon installer/validator with inspect-only and explicit apply modes, backups, idempotency, and drift reporting.
 2. Implement `mainecoon tools update` for Manul, Globalskills, Sphinx, and the Shared Memory plugin/integration.
 3. Implement `mainecoon run` with foreground startup, health checks, optional `aicode` detection, Manul fallback, and OpenCode launch.
-4. Add installation checks for `opencode` and `manul` commands, plus MCP configuration/health checks for Sphinx and Todo.
+4. Add installation checks for the `opencode` CLI and configured Manul runtime modes (skills, helpers, and optional external launcher), plus MCP configuration/health checks for Sphinx and Todo.
 5. Add verified Slack thread replies and group-DM sends in Sphinx, using the common configured outbound destination policy; keep live mutation behind its acceptance gates.
 6. Complete live reaction validation and prove that reactions use the same configured destination policy as messages.
 7. Audit automatic-reply destination scope so configuration, not hard-coded conversation-type restrictions, determines eligible destinations.
