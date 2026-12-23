@@ -17,12 +17,16 @@ update path.
 
 ## Using a template
 
-1. Read its prerequisites and safety notes.
-2. Copy the example configuration and replace every CHANGE_ME value. Do not
-   run setup until the validator passes and all environment-specific choices
-   have been confirmed.
-3. Run the documented install or update path. Templates never silently replace
-   existing managed configuration or runtime state.
+First determine whether the selected entry is an installable artifact template
+or an agent-run setup guide:
+
+- For an **agent-run guide** (such as SDD project setup), use it as the
+  workflow for inspecting and configuring the target repository. Do not copy
+  the guide into the target repository as a runtime file.
+- For an **installable template**, read its prerequisites and safety notes,
+  replace every CHANGE_ME value, validate the configuration, and follow its
+  documented install/update path. Never silently replace existing managed
+  configuration or runtime state.
 
 See [docs/README.md](docs/README.md) for the documentation index and
 [AGENTS.md](AGENTS.md) for repository contribution and safety rules.
