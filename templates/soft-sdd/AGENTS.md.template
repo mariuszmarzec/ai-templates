@@ -11,7 +11,8 @@
 
 ## Soft documentation sync
 
-For every task that changes this repository:
+For every task that changes this repository, apply the shared
+`documentation-standard` skill and:
 
 1. Identify the behavior, interface, architecture, configuration, dependency,
    development workflow, or operational procedure affected by the change.
