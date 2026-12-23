@@ -1,5 +1,16 @@
 # Repository rules for AI agents
 
+## Shared documentation standard
+
+Before creating, updating, reviewing, or reorganizing template documentation,
+load and follow the Globalskills `documentation-standard` skill from the local
+agent skill system. The canonical source is
+https://github.com/mariuszmarzec/globalskills/tree/master/skills/documentation-standard.
+
+If the skill is unavailable, report the missing prerequisite and do not claim
+to have applied it. Keep template-specific safety, portability, validation,
+and update-path requirements in addition to the shared documentation rules.
+
 - Keep every template generic and portable. Never commit credentials, personal
   identifiers, machine-specific paths, runtime databases, or a user's live
   configuration. Use clearly marked placeholders for environment-specific
