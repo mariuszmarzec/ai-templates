@@ -27,11 +27,33 @@ infer Full SDD from the presence of documentation or an existing `AGENTS.md`.
 4. Explain the selected mode and the files that will change before making
    material or ambiguous policy changes.
 
+## Combining with other templates
+
+The selected SDD mode is independent of technology, architecture, language,
+and project-type templates. When the user names multiple templates, compose
+them deliberately:
+
+- Apply the selected project/domain templates for their technology and
+  architecture guidance.
+- Apply this setup guide only for the SDD mode and documentation policy.
+- Merge all instructions into the existing `AGENTS.md`; do not replace one
+  template's instructions with another's.
+- Reconcile conflicting rules explicitly. Full SDD approval gates cannot be
+  weakened by a technology template or by Soft SDD.
+- Keep one canonical document for each topic and link between templates where
+  responsibilities overlap.
+
 ## Mode: none
 
 - Preserve the repository's ordinary development workflow.
 - Do not add a SDD-specific `AGENTS.md` section or
   `.specification/config.yaml`.
+- If a Soft SDD policy already exists, remove only that SDD-specific policy
+  when the user explicitly selected `none`; preserve all project-specific
+  documentation rules and canonical documents.
+- If a Full SDD configuration already exists, do not remove or disable it
+  without an explicit confirmation because that would remove mandatory
+  specification approval gates.
 - Do not install or activate the Full SDD agent.
 - If the user still requests documentation improvements, use
   `documentation-standard` for that documentation task without enabling Soft
